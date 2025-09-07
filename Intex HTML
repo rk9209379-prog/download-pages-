@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mediator Page | Please Wait</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      margin-top: 100px;
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    .circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 8px solid #ddd;
+      border-top: 8px solid #4cafef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin: 40px auto;
+      color: #333;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .btn {
+      background: #28a745;
+      color: white;
+      padding: 14px 35px;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Mediator Page | Please Wait</h2>
+    <p>Links Page is Almost Ready 🚀</p>
+
+    <!-- Circle Timer -->
+    <div class="circle" id="circle">10</div>
+
+    <!-- Get Link Button -->
+    <button class="btn" id="getLink">Get Links</button>
+  </div>
+
+  <script>
+    let timeLeft = 10; // seconds
+    let circle = document.getElementById("circle");
+    let btn = document.getElementById("getLink");
+
+    let timer = setInterval(() => {
+      timeLeft--;
+      circle.innerHTML = timeLeft;
+
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        circle.style.display = "none";
+        btn.style.display = "inline-block";
+      }
+    }, 1000);
+
+    btn.addEventListener("click", () => {
+      // Final download link here
+      window.location.href = "https://example.com/final-download-link";
+    });
+  </script>
+</body>
+</html>
